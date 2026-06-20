@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Target Tabungan</title>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" crossorigin="anonymous" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"></noscript>
+  <link rel="stylesheet" href="CSS/sidebar.css">
+  <link rel="stylesheet" href="CSS/dashboard.css">
+  <link rel="stylesheet" href="CSS/utilities.css">
+</head>
+<body>
+
+<div class="container">
+
+  <aside class="sidebar">
+    <h2><i class="fas fa-chart-pie"></i> FinTrack</h2>
+
+    <ul>
+      <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="transaksi.html"><i class="fas fa-exchange-alt"></i> Transaksi</a></li>
+      <li><a href="kategori.html"><i class="fas fa-tags"></i> Kategori</a></li>
+      <li><a href="chart.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+      <li><a href="tabungan.html"><i class="fas fa-piggy-bank"></i> Target Tabungan</a></li>
+      <li><a href="ai.html"><i class="fas fa-robot"></i> AI Insight</a></li>
+    </ul>
+
+    <button id="btnLogout" class="btn btn-logout">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+
+    <button id="darkToggle">
+      <i class="fas fa-moon"></i> Dark Mode
+    </button>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="topbar">
+      <button id="sidebarToggle" class="sidebar-toggle" aria-expanded="false" aria-label="Buka sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1><i class="fas fa-piggy-bank"></i> Target Tabungan</h1>
+      <div class="user-profile">
+        <i class="fas fa-user-circle"></i>
+        <span>User</span>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="saving-card">
+        <h3 id="savingTitle"><i class="fas fa-piggy-bank"></i> Target Tabungan</h3>
+        <p id="savingMeta" style="color: #cbd5e1; margin: 10px 0;"></p>
+        <p id="savingProgressText" style="color: #94a3b8; margin-bottom: 15px;"></p>
+        <div style="background:#1e293b;height:24px;border-radius:12px;overflow:hidden; margin-bottom: 15px;">
+          <div id="savingProgress" style="width:0%;height:100%;background:#22c55e; transition: width 0.3s;"></div>
+        </div>
+        <p id="savingPercent" style="color: #10b981; font-weight: bold; text-align: center;"></p>
+      </div>
+
+      <div class="saving-form-box">
+        <h3><i class="fas fa-edit"></i> Atur Target Tabungan</h3>
+        <form id="savingForm">
+          <div class="input-group">
+            <label><i class="fas fa-lightbulb"></i> Nama Tujuan</label>
+            <input type="text" id="savingName" placeholder="Contoh: Laptop Gaming" required>
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-money-bill-wave"></i> Target (Rp)</label>
+            <input type="number" id="savingTargetAmount" placeholder="10000000" required>
+          </div>
+          <div class="input-group">
+            <label><i class="fas fa-wallet"></i> Terkumpul (Rp)</label>
+            <input type="number" id="savingCurrentAmount" placeholder="7200000" min="0" required>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-save"></i> Simpan Target
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="JS/helper.js"></script>
+<script src="JS/auth.js"></script>
+<script src="JS/sidebar.js"></script>
+<script src="JS/tabungan.js"></script>
+<script src="JS/darkmode.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+.sidebar{
+  width: 260px;
+  max-height: 100vh;
+  min-height: 100vh;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  padding: 30px 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.2), inset -1px 0 0 rgba(255, 255, 255, 0.08);
+  transform: translateX(-110%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1000;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-content {
+  margin-left: 0;
+  transition: margin-left 0.35s ease, transform 0.35s ease;
+}
+
+body.sidebar-visible .sidebar{
+  transform: translateX(0);
+}
+
+body.sidebar-visible .main-content{
+  margin-left: 260px;
+}
+
+body.sidebar-visible::before{
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 900;
+  backdrop-filter: blur(4px);
+}
+
+.sidebar-toggle{
+  position: relative;
+  margin-right: 12px;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-toggle:hover{
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  transform: scale(1.05);
+}
+
+.sidebar h2{
+  color: white;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.sidebar h2 i{
+  color: #2563EB;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(14, 165, 233, 0.15));
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+}
+
+.sidebar ul{
+  list-style: none;
+}
+
+.sidebar ul li{
+  margin-bottom: 8px;
+}
+
+.sidebar ul li a{
+  text-decoration: none;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+}
+
+.sidebar ul li a i{
+  width: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active{
+  background: rgba(37, 99, 235, 0.15);
+  color: white;
+  padding-left: 20px;
+}
+
+.sidebar ul li a:hover i,
+.sidebar ul li a.active i{
+  color: #2563EB;
+}
+
+#darkToggle,
+#btnLogout{
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  backdrop-filter: blur(8px);
+}
+
+#btnLogout{
+  margin-top: 20px;
+  background: linear-gradient(135deg, #2563EB, #0EA5E9);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+#btnLogout:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
+}
+
+#darkToggle{
+  margin-top: 20px;
+}
+
+#darkToggle:hover{
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
+}
+
+#btnLogout:hover{
+  background:#f3f4f6;
+  color:#111827;
+}
+
+@media (max-width: 480px) {
+  .sidebar{
+    width: 100%;
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-visible .sidebar{
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle{
+    position: fixed;
+    top: 18px;
+    left: 16px;
+  }
+
+  body.sidebar-visible .sidebar-toggle{
+    left: calc(100% - 72px);
+  }
+
+  body.sidebar-visible .main-content{
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+  }
+}

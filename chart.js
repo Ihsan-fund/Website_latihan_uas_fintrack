@@ -1,0 +1,1 @@
+console.log("Chart page loaded");

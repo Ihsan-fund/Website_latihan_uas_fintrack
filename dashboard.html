@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - FinTrack Pro</title>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" crossorigin="anonymous" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"></noscript>
+  <link rel="stylesheet" href="CSS/sidebar.css">
+  <link rel="stylesheet" href="CSS/dashboard.css">
+  <link rel="stylesheet" href="CSS/utilities.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      
+      <h2><i class="fas fa-chart-pie"></i> FinTrack</h2>
+
+      <ul>
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="transaksi.html"><i class="fas fa-exchange-alt"></i> Transaksi</a></li>
+        <li><a href="kategori.html"><i class="fas fa-tags"></i> Kategori</a></li>
+        <li><a href="chart.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+        <li><a href="tabungan.html"><i class="fas fa-piggy-bank"></i> Target Tabungan</a></li>
+        <li><a href="ai.html"><i class="fas fa-robot"></i> AI Insight</a></li>
+      </ul>
+
+      <button id="btnLogout" class="btn btn-logout">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+
+      <button id="darkToggle">
+        <i class="fas fa-moon"></i> Dark Mode
+      </button>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <div class="topbar">
+      <button id="sidebarToggle" class="sidebar-toggle" aria-expanded="false" aria-label="Buka sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1><i class="fas fa-home"></i> Dashboard</h1>
+        <div class="user-profile">
+          <i class="fas fa-user-circle"></i>
+          <span>User</span>
+        </div>
+      </div>
+
+      <section class="cards">
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-wallet"></i>
+            <p>Total Saldo</p>
+          </div>
+          <h2>Rp 0</h2>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-arrow-up" style="color: #10b981;"></i>
+            <p>Pemasukan</p>
+          </div>
+          <h2 class="green">Rp 0</h2>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <i class="fas fa-arrow-down" style="color: #ef4444;"></i>
+            <p>Pengeluaran</p>
+          </div>
+          <h2 class="red">Rp 0</h2>
+        </div>
+
+      </section>
+
+      <section class="chart-box">
+        <h3><i class="fas fa-chart-line"></i> Financial Analytics</h3>
+
+        <div class="fake-chart">
+          <i class="fas fa-chart-area"></i> Area Chart
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="JS/helper.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/sidebar.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function(){ AuthManager.populateUserName(); });</script>
+  <script src="JS/dashboard.js"></script>
+  <script src="JS/darkmode.js"></script>
+</body>
+</html>

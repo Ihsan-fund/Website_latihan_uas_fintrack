@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FinTrack Pro</title>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" crossorigin="anonymous" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"></noscript>
+  <link rel="stylesheet" href="CSS/login.css">
+  <link rel="stylesheet" href="CSS/utilities.css">
+</head>
+<body>
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h1>FinTrack Pro</h1>
+      <p>Smart Personal Finance Dashboard</p>
+
+      <form id="loginForm" novalidate>
+
+        <div class="alert alert-info" style="margin-bottom: 20px;">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Demo Account:</strong><br>
+            Email: demo@fintrack.com<br>
+            Password: demo123456
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="email"
+              placeholder="Email"
+              required
+            >
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              required
+            >
+          </div>
+          <span class="error-message" id="passwordError"></span>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <div class="auth-footer auth-help">
+          <p>Belum punya akun? <a href="register.html">Daftar di sini</a></p>
+          <p>Ingin tahu lebih dulu? <a href="index.html">Kembali ke halaman utama</a></p>
+        </div>
+        
+      </form>
+
+    </div>
+
+  </div>
+  <script src="JS/helper.js"></script>
+  <script src="JS/login.js"></script>
+</body>
+</html>

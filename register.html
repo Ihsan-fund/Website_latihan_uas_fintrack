@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - FinTrack Pro</title>
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" crossorigin="anonymous" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"></noscript>
+  <link rel="stylesheet" href="CSS/login.css">
+</head>
+<body>
+
+  <div class="login-container">
+
+    <div class="login-box">
+
+      <h1>FinTrack Pro</h1>
+      <p>Buat akun baru untuk mulai mengelola keuangan.</p>
+
+      <form id="registerForm" novalidate>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Nama Lengkap"
+              required
+            >
+          </div>
+          <span class="error-message" id="nameError"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="Email"
+              required
+            >
+          </div>
+          <span class="error-message" id="emailError"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="registerPassword"
+              placeholder="Password"
+              required
+            >
+          </div>
+          <span class="error-message" id="passwordError"></span>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Konfirmasi Password"
+              required
+            >
+          </div>
+          <span class="error-message" id="confirmError"></span>
+        </div>
+
+        <button type="submit" id="registerBtn">
+          <i class="fas fa-user-plus"></i> Daftar
+        </button>
+
+        <div class="auth-footer auth-help">
+          <p>Sudah punya akun? <a href="login.html">Login di sini</a></p>
+          <p>Ingin tahu lebih dulu? <a href="index.html">Kembali ke halaman utama</a></p>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script src="JS/helper.js"></script>
+  <script src="JS/register.js"></script>
+</body>
+</html>
